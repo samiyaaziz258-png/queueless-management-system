@@ -1,0 +1,329 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "A service-providing institution such as a university, clinic, bank, or office.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the organization."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["university", "clinic", "office", "bank", "other"],
+          "description": "Sector category of the organization."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Physical branch, building, or floor."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Short summary of services provided."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the organization is currently active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["name", "type", "location", "description", "isActive", "createdAt", "updatedAt"]
+    },
+    "QueueService": {
+      "title": "QueueService",
+      "description": "A queueable service counter belonging to an organization, storing public telemetry without customer PII.",
+      "type": "object",
+      "properties": {
+        "organizationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent organization document ID."
+        },
+        "organizationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Denormalized organization name."
+        },
+        "organizationType": {
+          "type": "string",
+          "enum": ["university", "clinic", "office", "bank", "other"],
+          "description": "Denormalized organization category."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Service counter name."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Description of what this service counter handles."
+        },
+        "tokenPrefix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{1,4}$",
+          "description": "Uppercase prefix for sequential tokens (e.g., Q)."
+        },
+        "estimatedMinutesPerCustomer": {
+          "type": "integer",
+          "description": "Average service duration per customer in minutes."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether new customers can currently join this queue."
+        },
+        "currentServingEntryId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Document ID of the ticket currently being served, or null."
+        },
+        "currentServingToken": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Token number currently being served (e.g., Q-004), or null."
+        },
+        "currentServingSequence": {
+          "type": "integer",
+          "description": "Numeric sequence currently being served, or null."
+        },
+        "waitingCount": {
+          "type": "integer",
+          "description": "Current number of waiting customers."
+        },
+        "waitingSequences": {
+          "type": "array",
+          "description": "Ordered sequence numbers of waiting tickets (non-PII) for live position calculation."
+        },
+        "completedTodayCount": {
+          "type": "integer",
+          "description": "Total completed tickets count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "organizationId",
+        "organizationName",
+        "organizationType",
+        "name",
+        "description",
+        "tokenPrefix",
+        "estimatedMinutesPerCustomer",
+        "isActive",
+        "waitingCount",
+        "waitingSequences",
+        "completedTodayCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TokenCounter": {
+      "title": "TokenCounter",
+      "description": "Atomic per-service monotonic token counter preventing duplicate token generation.",
+      "type": "object",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "prefix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{1,4}$"
+        },
+        "currentCount": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["serviceId", "prefix", "currentCount", "updatedAt"]
+    },
+    "QueueEntry": {
+      "title": "QueueEntry",
+      "description": "A customer's digital queue ticket keyed by a private high-entropy tracking reference.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^QL-[A-Z0-9]{20,32}$"
+        },
+        "trackingRef": {
+          "type": "string",
+          "pattern": "^QL-[A-Z0-9]{20,32}$"
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "organizationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organizationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tokenNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 16,
+          "pattern": "^[A-Z]{1,4}-[0-9]{3,6}$"
+        },
+        "sequenceNumber": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "serving", "completed", "skipped", "cancelled"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "calledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "skippedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancelledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "trackingRef",
+        "serviceId",
+        "serviceName",
+        "organizationId",
+        "organizationName",
+        "customerName",
+        "tokenNumber",
+        "sequenceNumber",
+        "status",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Authorized administrator profile tied to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "superadmin"]
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "isActive", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Public directory of organizations using QueueLess."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/QueueService" },
+      "description": "Service queues and non-PII live queue telemetry."
+    },
+    "/tokenCounters/{serviceId}": {
+      "schema": { "$ref": "#/entities/TokenCounter" },
+      "description": "Atomic per-service sequential token counter."
+    },
+    "/queueEntries/{trackingRef}": {
+      "schema": { "$ref": "#/entities/QueueEntry" },
+      "description": "Individual queue tickets keyed by private tracking credential."
+    },
+    "/adminProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Authorized administrator accounts."
+    }
+  }
+}

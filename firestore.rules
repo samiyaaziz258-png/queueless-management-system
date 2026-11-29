@@ -1,0 +1,309 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Primitive Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTrackingRef(ref) {
+      return ref is string && ref.size() >= 23 && ref.size() <= 35 && ref.matches('^QL-[A-Z0-9]{20,32}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function adminProfilePath(uid) {
+      return /databases/$(database)/documents/adminProfiles/$(uid);
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'samiyaaziz258@gmail.com' ||
+        (
+          exists(adminProfilePath(request.auth.uid)) &&
+          get(adminProfilePath(request.auth.uid)).data.isActive == true &&
+          get(adminProfilePath(request.auth.uid)).data.role in ['admin', 'superadmin']
+        )
+      );
+    }
+
+    function orgPath(orgId) {
+      return /databases/$(database)/documents/organizations/$(orgId);
+    }
+
+    function servicePath(serviceId) {
+      return /databases/$(database)/documents/services/$(serviceId);
+    }
+
+    function counterPath(serviceId) {
+      return /databases/$(database)/documents/tokenCounters/$(serviceId);
+    }
+
+    function isServiceActive(serviceId) {
+      return exists(servicePath(serviceId)) && get(servicePath(serviceId)).data.isActive == true;
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidOrganization(data) {
+      return data.keys().hasAll(['name', 'type', 'location', 'description', 'isActive', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'type', 'location', 'description', 'isActive', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.type in ['university', 'clinic', 'office', 'bank', 'other']
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 120
+        && data.description is string && data.description.size() <= 300
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll([
+          'organizationId', 'organizationName', 'organizationType', 'name', 'description',
+          'tokenPrefix', 'estimatedMinutesPerCustomer', 'isActive', 'currentServingEntryId',
+          'currentServingToken', 'currentServingSequence', 'waitingCount', 'waitingSequences',
+          'completedTodayCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'organizationId', 'organizationName', 'organizationType', 'name', 'description',
+          'tokenPrefix', 'estimatedMinutesPerCustomer', 'isActive', 'currentServingEntryId',
+          'currentServingToken', 'currentServingSequence', 'waitingCount', 'waitingSequences',
+          'completedTodayCount', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.organizationId)
+        && data.organizationName is string && data.organizationName.size() >= 2 && data.organizationName.size() <= 100
+        && data.organizationType in ['university', 'clinic', 'office', 'bank', 'other']
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.description is string && data.description.size() <= 300
+        && data.tokenPrefix is string && data.tokenPrefix.size() >= 1 && data.tokenPrefix.size() <= 4 && data.tokenPrefix.matches('^[A-Z]{1,4}$')
+        && data.estimatedMinutesPerCustomer is int && data.estimatedMinutesPerCustomer >= 1 && data.estimatedMinutesPerCustomer <= 240
+        && data.isActive is bool
+        && (data.currentServingEntryId == null || isValidTrackingRef(data.currentServingEntryId))
+        && (data.currentServingToken == null || (data.currentServingToken is string && data.currentServingToken.size() >= 3 && data.currentServingToken.size() <= 16))
+        && (data.currentServingSequence == null || (data.currentServingSequence is int && data.currentServingSequence >= 1))
+        && data.waitingCount is int && data.waitingCount >= 0 && data.waitingCount <= 500
+        && data.waitingSequences is list && data.waitingSequences.size() <= 500 && (data.waitingSequences.size() == 0 || data.waitingSequences[0] is int)
+        && data.completedTodayCount is int && data.completedTodayCount >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTokenCounter(data) {
+      return data.keys().hasAll(['serviceId', 'prefix', 'currentCount', 'updatedAt'])
+        && data.keys().hasOnly(['serviceId', 'prefix', 'currentCount', 'updatedAt'])
+        && isValidId(data.serviceId)
+        && data.prefix is string && data.prefix.size() >= 1 && data.prefix.size() <= 4 && data.prefix.matches('^[A-Z]{1,4}$')
+        && data.currentCount is int && data.currentCount >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQueueEntry(data) {
+      return data.keys().hasAll([
+          'id', 'trackingRef', 'serviceId', 'serviceName', 'organizationId', 'organizationName',
+          'customerName', 'notes', 'tokenNumber', 'sequenceNumber', 'status',
+          'joinedAt', 'calledAt', 'completedAt', 'skippedAt', 'cancelledAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'trackingRef', 'serviceId', 'serviceName', 'organizationId', 'organizationName',
+          'customerName', 'notes', 'tokenNumber', 'sequenceNumber', 'status',
+          'joinedAt', 'calledAt', 'completedAt', 'skippedAt', 'cancelledAt', 'updatedAt'
+        ])
+        && isValidTrackingRef(data.id)
+        && data.trackingRef == data.id
+        && isValidId(data.serviceId)
+        && isValidId(data.organizationId)
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 100
+        && data.organizationName is string && data.organizationName.size() >= 2 && data.organizationName.size() <= 100
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && (data.notes == null || (data.notes is string && data.notes.size() <= 120))
+        && data.tokenNumber is string && data.tokenNumber.size() >= 3 && data.tokenNumber.size() <= 16 && data.tokenNumber.matches('^[A-Z]{1,4}-[0-9]{3,6}$')
+        && data.sequenceNumber is int && data.sequenceNumber >= 1
+        && data.status in ['waiting', 'serving', 'completed', 'skipped', 'cancelled']
+        && data.joinedAt is timestamp
+        && (data.calledAt == null || data.calledAt is timestamp)
+        && (data.completedAt == null || data.completedAt is timestamp)
+        && (data.skippedAt == null || data.skippedAt is timestamp)
+        && (data.cancelledAt == null || data.cancelledAt is timestamp)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'isActive', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'isActive', 'createdAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80
+        && data.role in ['admin', 'superadmin']
+        && data.isActive is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCustomerQueueCounterJoin(serviceId) {
+      return existing().isActive == true
+        && incoming().waitingCount == existing().waitingCount + 1
+        && incoming().waitingSequences.size() == existing().waitingSequences.size() + 1
+        && (
+          (exists(counterPath(serviceId)) && getAfter(counterPath(serviceId)).data.currentCount == get(counterPath(serviceId)).data.currentCount + 1)
+          || (!exists(counterPath(serviceId)) && getAfter(counterPath(serviceId)).data.currentCount == 1)
+        );
+    }
+
+    function isValidCustomerQueueCounterCancel() {
+      return incoming().waitingCount == existing().waitingCount - 1
+        && incoming().waitingSequences.size() == existing().waitingSequences.size() - 1;
+    }
+
+    // ---- Connection Validation Doc ----
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // ---- Organizations ----
+    match /organizations/{orgId} {
+      allow get: if isValidId(orgId);
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(orgId)
+        && isValidOrganization(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(orgId)
+        && isValidOrganization(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'location', 'description', 'isActive', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orgId);
+    }
+
+    // ---- Services ----
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(serviceId)
+        && isValidService(incoming())
+        && existsAfter(orgPath(incoming().organizationId))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId)
+        && isValidService(incoming())
+        && incoming().organizationId == existing().organizationId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['waitingCount', 'waitingSequences', 'updatedAt'])
+            && (isValidCustomerQueueCounterJoin(serviceId) || isValidCustomerQueueCounterCancel())
+          )
+        );
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    // ---- Token Counters ----
+    match /tokenCounters/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if isAdmin() && resource.data.serviceId is string;
+      allow create: if isValidId(serviceId)
+        && isValidTokenCounter(incoming())
+        && incoming().serviceId == serviceId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (isServiceActive(serviceId) && incoming().currentCount == 1)
+        );
+      allow update: if isValidId(serviceId)
+        && isValidTokenCounter(incoming())
+        && incoming().serviceId == existing().serviceId
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isServiceActive(serviceId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['currentCount', 'updatedAt'])
+            && incoming().currentCount == existing().currentCount + 1
+          )
+        );
+      allow delete: if false;
+    }
+
+    // ---- Queue Entries ----
+    match /queueEntries/{trackingRef} {
+      allow list: if isAdmin() && resource.data.serviceId is string;
+      allow get: if isAdmin() || isValidTrackingRef(trackingRef);
+      allow create: if isValidTrackingRef(trackingRef)
+        && isValidQueueEntry(incoming())
+        && incoming().id == trackingRef
+        && incoming().trackingRef == trackingRef
+        && incoming().status == 'waiting'
+        && incoming().calledAt == null
+        && incoming().completedAt == null
+        && incoming().skippedAt == null
+        && incoming().cancelledAt == null
+        && incoming().joinedAt == request.time
+        && incoming().updatedAt == request.time
+        && isServiceActive(incoming().serviceId)
+        && incoming().sequenceNumber == getAfter(counterPath(incoming().serviceId)).data.currentCount
+        && getAfter(servicePath(incoming().serviceId)).data.waitingCount == get(servicePath(incoming().serviceId)).data.waitingCount + 1;
+      allow update: if isValidTrackingRef(trackingRef)
+        && isValidQueueEntry(incoming())
+        && incoming().id == existing().id
+        && incoming().trackingRef == existing().trackingRef
+        && incoming().serviceId == existing().serviceId
+        && incoming().organizationId == existing().organizationId
+        && incoming().sequenceNumber == existing().sequenceNumber
+        && incoming().tokenNumber == existing().tokenNumber
+        && incoming().joinedAt == existing().joinedAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            existing().status in ['waiting', 'skipped']
+            && incoming().status == 'cancelled'
+            && incoming().cancelledAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'cancelledAt', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    // ---- Admin Profiles ----
+    match /adminProfiles/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin() && resource.data.role in ['admin', 'superadmin'];
+      allow create: if isAdmin()
+        && isValidId(uid)
+        && isValidAdminProfile(incoming())
+        && incoming().uid == uid
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(uid)
+        && isValidAdminProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'isActive', 'email']);
+      allow delete: if isAdmin() && isValidId(uid) && uid != request.auth.uid;
+    }
+  }
+}
