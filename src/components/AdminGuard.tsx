@@ -19,27 +19,29 @@ export const AdminGuard: React.FC = () => {
   if (!isAuthorizedAdmin) {
     return (
       <div className="max-w-lg mx-auto py-16 px-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6">
           <div className="flex items-center gap-3 mb-3">
-            <ShieldAlert className="w-6 h-6 text-red-600 shrink-0" />
-            <h2 className="text-lg font-semibold text-[#0F223D]">
+            <ShieldAlert className="w-6 h-6 text-[#C95D20] shrink-0" />
+            <h2 className="text-lg font-semibold text-[#172C26]">
               Administrator Access Not Authorized
             </h2>
           </div>
-          <p className="text-sm text-slate-600 mb-4 leading-relaxed">
-            You are signed in as <strong className="text-slate-900">{user.email}</strong> (UID:{' '}
-            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">{user.uid}</code>
+          <p className="text-sm text-[#6B7771] mb-4 leading-relaxed">
+            You are signed in as <strong className="text-[#172C26]">{user.email}</strong> (UID:{' '}
+            <code className="font-mono text-xs bg-[#F7F4ED] px-1.5 py-0.5 rounded border border-[#E8E8DF]">
+              {user.uid}
+            </code>
             ), but this account does not have an active administrator profile.
           </p>
           {adminProfile && !adminProfile.isActive && (
-            <div className="bg-amber-50 border border-amber-200 text-amber-900 text-sm rounded-lg p-3 mb-4">
+            <div className="bg-[#FFF0E1] border border-[#E97828]/30 text-[#172C26] text-sm rounded-lg p-3 mb-4">
               This administrator profile is currently marked inactive.
             </div>
           )}
           <div className="flex flex-wrap gap-3 mt-5">
             <button
               type="button"
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#0F223D] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-[#172C26] bg-white border border-[#E8E8DF] rounded-lg hover:bg-[#F7F4ED] cursor-pointer"
               onClick={async () => {
                 await signOut();
                 navigate('/admin/login');
@@ -49,7 +51,7 @@ export const AdminGuard: React.FC = () => {
             </button>
             <button
               type="button"
-              className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-[#0F223D] cursor-pointer"
+              className="px-4 py-2 text-sm font-semibold text-[#6B7771] hover:text-[#172C26] cursor-pointer"
               onClick={() => navigate('/')}
             >
               Return to Public Site
