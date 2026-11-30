@@ -4,22 +4,25 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-navy-950: #0a1628;
-  --color-navy-900: #0f223d;
-  --color-navy-800: #173154;
-  --color-navy-700: #224470;
-  --color-teal-700: #0f6b64;
-  --color-teal-600: #14857c;
-  --color-teal-500: #1a9e93;
-  --color-canvas: #f7f8fa;
+  --color-forest: #174D3A;
+  --color-forest-dark: #123B2E;
+  --color-forest-fresh: #39745A;
+  --color-orange-warm: #E97828;
+  --color-orange-burnt: #C95D20;
+  --color-canvas: #F7F4ED;
+  --color-charcoal: #172C26;
+  --color-muted: #6B7771;
+  --color-green-surface: #EAF2E9;
+  --color-orange-surface: #FFF0E1;
+  --color-border-warm: #E8E8DF;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: #0f172a;
+    background-color: #F7F4ED;
+    color: #172C26;
     -webkit-font-smoothing: antialiased;
   }
 
