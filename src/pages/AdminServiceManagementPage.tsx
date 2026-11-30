@@ -239,8 +239,8 @@ export const AdminServiceManagementPage: React.FC = () => {
     <div className="space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0F223D]">Service Management</h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-[#172C26]">Service Management</h1>
+          <p className="text-sm text-[#6B7771] mt-1">
             Add, edit, activate, or deactivate organizations and service queues.
           </p>
         </div>
@@ -250,7 +250,7 @@ export const AdminServiceManagementPage: React.FC = () => {
             type="button"
             onClick={handleSeedStarterData}
             disabled={seeding}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#14857C] rounded-lg hover:bg-[#0F6B64] transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#E97828] rounded-lg hover:bg-[#C95D20] transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
           >
             <Sparkles className="w-4 h-4" />
             {seeding ? 'Creating Starter Counters...' : 'Load Starter Organizations & Services'}
@@ -261,17 +261,19 @@ export const AdminServiceManagementPage: React.FC = () => {
       {/* Forms Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Organization Form */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-[#0F223D] inline-flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#14857C]" />
+            <h2 className="text-base font-semibold text-[#172C26] inline-flex items-center gap-2">
+              <span className="w-7 h-7 rounded-md bg-[#EAF2E9] text-[#174D3A] inline-flex items-center justify-center">
+                <Building2 className="w-4 h-4" />
+              </span>
               {editingOrgId ? 'Edit Organization' : 'Add Organization'}
             </h2>
             {editingOrgId && (
               <button
                 type="button"
                 onClick={resetOrgForm}
-                className="text-xs font-semibold text-slate-500 hover:text-[#0F223D] cursor-pointer"
+                className="text-xs font-semibold text-[#6B7771] hover:text-[#172C26] cursor-pointer"
               >
                 Cancel Edit
               </button>
@@ -280,12 +282,12 @@ export const AdminServiceManagementPage: React.FC = () => {
 
           <form onSubmit={handleSaveOrg} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+              <label className="block text-xs font-semibold text-[#172C26] mb-1">
                 Organization Name *
               </label>
               <input
                 type="text"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                 placeholder="e.g. Civic General Clinic"
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
@@ -296,11 +298,11 @@ export const AdminServiceManagementPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+                <label className="block text-xs font-semibold text-[#172C26] mb-1">
                   Sector Type
                 </label>
                 <select
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#14857C]"
+                  className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg bg-white focus:outline-none focus:border-[#174D3A]"
                   value={orgType}
                   onChange={(e) => setOrgType(e.target.value as OrganizationType)}
                 >
@@ -312,12 +314,12 @@ export const AdminServiceManagementPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+                <label className="block text-xs font-semibold text-[#172C26] mb-1">
                   Location / Branch *
                 </label>
                 <input
                   type="text"
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                  className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                   placeholder="e.g. Main Building, Floor 1"
                   value={orgLocation}
                   onChange={(e) => setOrgLocation(e.target.value)}
@@ -328,12 +330,12 @@ export const AdminServiceManagementPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+              <label className="block text-xs font-semibold text-[#172C26] mb-1">
                 Description
               </label>
               <input
                 type="text"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                 placeholder="Brief summary of services offered"
                 value={orgDesc}
                 onChange={(e) => setOrgDesc(e.target.value)}
@@ -344,7 +346,7 @@ export const AdminServiceManagementPage: React.FC = () => {
             <button
               type="submit"
               disabled={savingOrg}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0F223D] rounded-lg hover:bg-[#173154] transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-[#174D3A] rounded-lg hover:bg-[#123B2E] transition-colors cursor-pointer disabled:opacity-60"
             >
               <Plus className="w-4 h-4" />
               {savingOrg
@@ -357,17 +359,19 @@ export const AdminServiceManagementPage: React.FC = () => {
         </div>
 
         {/* Service Form */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-[#0F223D] inline-flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#14857C]" />
+            <h2 className="text-base font-semibold text-[#172C26] inline-flex items-center gap-2">
+              <span className="w-7 h-7 rounded-md bg-[#FFF0E1] text-[#C95D20] inline-flex items-center justify-center">
+                <Layers className="w-4 h-4" />
+              </span>
               {editingSvcId ? 'Edit Service Counter' : 'Add Service Counter'}
             </h2>
             {editingSvcId && (
               <button
                 type="button"
                 onClick={resetSvcForm}
-                className="text-xs font-semibold text-slate-500 hover:text-[#0F223D] cursor-pointer"
+                className="text-xs font-semibold text-[#6B7771] hover:text-[#172C26] cursor-pointer"
               >
                 Cancel Edit
               </button>
@@ -377,11 +381,11 @@ export const AdminServiceManagementPage: React.FC = () => {
           <form onSubmit={handleSaveService} className="space-y-3.5">
             {!editingSvcId && (
               <div>
-                <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+                <label className="block text-xs font-semibold text-[#172C26] mb-1">
                   Organization *
                 </label>
                 <select
-                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#14857C]"
+                  className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg bg-white focus:outline-none focus:border-[#174D3A]"
                   value={svcOrgId}
                   onChange={(e) => setSvcOrgId(e.target.value)}
                   disabled={organizations.length === 0}
@@ -400,12 +404,12 @@ export const AdminServiceManagementPage: React.FC = () => {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+              <label className="block text-xs font-semibold text-[#172C26] mb-1">
                 Service Name *
               </label>
               <input
                 type="text"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                 placeholder="e.g. General Consultation"
                 value={svcName}
                 onChange={(e) => setSvcName(e.target.value)}
@@ -416,12 +420,12 @@ export const AdminServiceManagementPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+                <label className="block text-xs font-semibold text-[#172C26] mb-1">
                   Token Prefix (1–4 letters)
                 </label>
                 <input
                   type="text"
-                  className="w-full px-3 py-2 text-sm font-mono uppercase border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                  className="w-full px-3 py-2 text-sm font-mono uppercase text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                   value={svcPrefix}
                   onChange={(e) =>
                     setSvcPrefix(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4))
@@ -431,14 +435,14 @@ export const AdminServiceManagementPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+                <label className="block text-xs font-semibold text-[#172C26] mb-1">
                   Est. Minutes / Customer
                 </label>
                 <input
                   type="number"
                   min={1}
                   max={240}
-                  className="w-full px-3 py-2 text-sm tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                  className="w-full px-3 py-2 text-sm tabular-nums text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                   value={svcMinutes}
                   onChange={(e) => setSvcMinutes(Number(e.target.value))}
                   required
@@ -447,12 +451,12 @@ export const AdminServiceManagementPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+              <label className="block text-xs font-semibold text-[#172C26] mb-1">
                 Description
               </label>
               <input
                 type="text"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+                className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
                 placeholder="What this counter handles"
                 value={svcDesc}
                 onChange={(e) => setSvcDesc(e.target.value)}
@@ -463,7 +467,7 @@ export const AdminServiceManagementPage: React.FC = () => {
             <button
               type="submit"
               disabled={savingSvc || (!editingSvcId && organizations.length === 0)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#14857C] rounded-lg hover:bg-[#0F6B64] transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-[#E97828] rounded-lg hover:bg-[#C95D20] transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
             >
               <Plus className="w-4 h-4" />
               {savingSvc ? 'Saving...' : editingSvcId ? 'Update Service' : 'Create Service'}
@@ -473,15 +477,15 @@ export const AdminServiceManagementPage: React.FC = () => {
       </div>
 
       {/* Services Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200">
-          <h2 className="text-base font-semibold text-[#0F223D]">
+      <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#E8E8DF]">
+          <h2 className="text-base font-semibold text-[#172C26]">
             Configured Services ({services.length})
           </h2>
         </div>
 
         {services.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-500">
+          <div className="p-8 text-center text-sm text-[#6B7771]">
             No services created yet. Use the form above or click &ldquo;Load Starter Organizations
             &amp; Services&rdquo;.
           </div>
@@ -489,7 +493,7 @@ export const AdminServiceManagementPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                <tr className="bg-[#F7F4ED] border-b border-[#E8E8DF] text-xs font-semibold text-[#6B7771]">
                   <th className="py-3 px-4">Service</th>
                   <th className="py-3 px-4">Organization</th>
                   <th className="py-3 px-4">Prefix</th>
@@ -498,30 +502,32 @@ export const AdminServiceManagementPage: React.FC = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#E8E8DF]">
                 {services.map((svc) => (
-                  <tr key={svc.id} className="hover:bg-slate-50/70">
-                    <td className="py-3 px-4">
-                      <div className="font-semibold text-[#0F223D]">{svc.name}</div>
-                      <div className="text-xs text-slate-500">{svc.description}</div>
+                  <tr key={svc.id} className="hover:bg-[#F7F4ED]/60 transition-colors">
+                    <td className="py-3.5 px-4">
+                      <div className="font-semibold text-[#172C26]">{svc.name}</div>
+                      <div className="text-xs text-[#6B7771]">{svc.description}</div>
                     </td>
-                    <td className="py-3 px-4 text-slate-600">{svc.organizationName}</td>
-                    <td className="py-3 px-4 font-mono font-semibold text-[#0F223D]">
+                    <td className="py-3.5 px-4 text-[#6B7771]">{svc.organizationName}</td>
+                    <td className="py-3.5 px-4 font-mono font-semibold text-[#174D3A]">
                       {svc.tokenPrefix}-001
                     </td>
-                    <td className="py-3 px-4 tabular-nums">{svc.estimatedMinutesPerCustomer}m</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3.5 px-4 tabular-nums text-[#172C26]">
+                      {svc.estimatedMinutesPerCustomer}m
+                    </td>
+                    <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex px-2 py-0.5 rounded-md text-xs font-semibold border ${
+                        className={`inline-flex px-2.5 py-0.5 rounded-md text-xs font-semibold border ${
                           svc.isActive
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-red-50 text-red-800 border-red-200'
+                            ? 'bg-[#EAF2E9] text-[#174D3A] border-[#39745A]/30'
+                            : 'bg-[#FFF0E1] text-[#C95D20] border-[#E97828]/30'
                         }`}
                       >
                         {svc.isActive ? 'Open' : 'Closed'}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right">
+                    <td className="py-3.5 px-4 text-right">
                       <div className="inline-flex items-center gap-2">
                         <button
                           type="button"
@@ -532,14 +538,14 @@ export const AdminServiceManagementPage: React.FC = () => {
                             setSvcPrefix(svc.tokenPrefix);
                             setSvcMinutes(svc.estimatedMinutesPerCustomer);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#0F223D] bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#174D3A] bg-white border border-[#E8E8DF] rounded-md hover:bg-[#EAF2E9] transition-colors cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" /> Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => handleToggleServiceActive(svc)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#172C26] bg-white border border-[#E8E8DF] rounded-md hover:bg-[#F7F4ED] transition-colors cursor-pointer"
                         >
                           <Power className="w-3.5 h-3.5" />
                           {svc.isActive ? 'Deactivate' : 'Activate'}
@@ -555,35 +561,35 @@ export const AdminServiceManagementPage: React.FC = () => {
       </div>
 
       {/* Organizations List */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200">
-          <h2 className="text-base font-semibold text-[#0F223D]">
+      <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#E8E8DF]">
+          <h2 className="text-base font-semibold text-[#172C26]">
             Organizations ({organizations.length})
           </h2>
         </div>
 
         {organizations.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-500">
+          <div className="p-8 text-center text-sm text-[#6B7771]">
             No organizations created yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                <tr className="bg-[#F7F4ED] border-b border-[#E8E8DF] text-xs font-semibold text-[#6B7771]">
                   <th className="py-3 px-4">Organization</th>
                   <th className="py-3 px-4">Type</th>
                   <th className="py-3 px-4">Location</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-[#E8E8DF]">
                 {organizations.map((org) => (
-                  <tr key={org.id} className="hover:bg-slate-50/70">
-                    <td className="py-3 px-4 font-semibold text-[#0F223D]">{org.name}</td>
-                    <td className="py-3 px-4 text-slate-600">{getOrgTypeLabel(org.type)}</td>
-                    <td className="py-3 px-4 text-slate-600">{org.location}</td>
-                    <td className="py-3 px-4 text-right">
+                  <tr key={org.id} className="hover:bg-[#F7F4ED]/60 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-[#172C26]">{org.name}</td>
+                    <td className="py-3.5 px-4 text-[#6B7771]">{getOrgTypeLabel(org.type)}</td>
+                    <td className="py-3.5 px-4 text-[#6B7771]">{org.location}</td>
+                    <td className="py-3.5 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => {
@@ -593,7 +599,7 @@ export const AdminServiceManagementPage: React.FC = () => {
                           setOrgLocation(org.location);
                           setOrgDesc(org.description);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#0F223D] bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#174D3A] bg-white border border-[#E8E8DF] rounded-md hover:bg-[#EAF2E9] transition-colors cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" /> Edit
                       </button>
@@ -607,25 +613,27 @@ export const AdminServiceManagementPage: React.FC = () => {
       </div>
 
       {/* Authorized Administrators Management */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+      <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6 space-y-5">
         <div>
-          <h2 className="text-base font-semibold text-[#0F223D] inline-flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#14857C]" />
+          <h2 className="text-base font-semibold text-[#172C26] inline-flex items-center gap-2">
+            <span className="w-7 h-7 rounded-md bg-[#EAF2E9] text-[#174D3A] inline-flex items-center justify-center">
+              <Shield className="w-4 h-4" />
+            </span>
             Authorized Administrators ({admins.length})
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#6B7771] mt-1">
             Grant or revoke staff access using their Firebase Authentication UID.
           </p>
         </div>
 
         <form onSubmit={handleAddAdmin} className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
           <div>
-            <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+            <label className="block text-xs font-semibold text-[#172C26] mb-1">
               Firebase Auth UID *
             </label>
             <input
               type="text"
-              className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+              className="w-full px-3 py-2 text-sm font-mono text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
               placeholder="e.g. Xk92mP..."
               value={adminUid}
               onChange={(e) => setAdminUid(e.target.value)}
@@ -633,10 +641,10 @@ export const AdminServiceManagementPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#0F223D] mb-1">Email *</label>
+            <label className="block text-xs font-semibold text-[#172C26] mb-1">Email *</label>
             <input
               type="email"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+              className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
               placeholder="staff@org.com"
               value={adminEmail}
               onChange={(e) => setAdminEmail(e.target.value)}
@@ -644,12 +652,12 @@ export const AdminServiceManagementPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#0F223D] mb-1">
+            <label className="block text-xs font-semibold text-[#172C26] mb-1">
               Display Name *
             </label>
             <input
               type="text"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+              className="w-full px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A]"
               placeholder="Counter Staff"
               value={adminDisplayName}
               onChange={(e) => setAdminDisplayName(e.target.value)}
@@ -658,7 +666,7 @@ export const AdminServiceManagementPage: React.FC = () => {
           </div>
           <div className="flex gap-2">
             <select
-              className="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+              className="px-3 py-2 text-sm text-[#172C26] border border-[#E8E8DF] rounded-lg bg-white focus:outline-none focus:border-[#174D3A]"
               value={adminRole}
               onChange={(e) => setAdminRole(e.target.value as 'admin' | 'superadmin')}
             >
@@ -668,7 +676,7 @@ export const AdminServiceManagementPage: React.FC = () => {
             <button
               type="submit"
               disabled={savingAdmin}
-              className="px-4 py-2 text-sm font-semibold text-white bg-[#0F223D] rounded-lg hover:bg-[#173154] whitespace-nowrap cursor-pointer disabled:opacity-60"
+              className="px-4 py-2 text-sm font-semibold text-white bg-[#174D3A] rounded-lg hover:bg-[#123B2E] transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
             >
               {savingAdmin ? 'Saving...' : 'Save'}
             </button>
@@ -676,10 +684,10 @@ export const AdminServiceManagementPage: React.FC = () => {
         </form>
 
         {admins.length > 0 && (
-          <div className="overflow-x-auto border-t border-slate-200 pt-3">
+          <div className="overflow-x-auto border-t border-[#E8E8DF] pt-3">
             <table className="w-full text-sm text-left border-collapse">
               <thead>
-                <tr className="text-xs font-semibold text-slate-500 border-b border-slate-200">
+                <tr className="text-xs font-semibold text-[#6B7771] border-b border-[#E8E8DF]">
                   <th className="py-2.5 px-3">Name</th>
                   <th className="py-2.5 px-3">Email</th>
                   <th className="py-2.5 px-3">Role</th>
@@ -687,18 +695,18 @@ export const AdminServiceManagementPage: React.FC = () => {
                   <th className="py-2.5 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E8E8DF]">
                 {admins.map((adm) => (
-                  <tr key={adm.uid}>
-                    <td className="py-2.5 px-3 font-medium text-[#0F223D]">{adm.displayName}</td>
-                    <td className="py-2.5 px-3 text-slate-600">{adm.email}</td>
-                    <td className="py-2.5 px-3 capitalize text-slate-600">{adm.role}</td>
+                  <tr key={adm.uid} className="hover:bg-[#F7F4ED]/60 transition-colors">
+                    <td className="py-2.5 px-3 font-medium text-[#172C26]">{adm.displayName}</td>
+                    <td className="py-2.5 px-3 text-[#6B7771]">{adm.email}</td>
+                    <td className="py-2.5 px-3 capitalize text-[#6B7771]">{adm.role}</td>
                     <td className="py-2.5 px-3">
                       <span
-                        className={`inline-flex px-2 py-0.5 rounded-md text-xs font-semibold border ${
+                        className={`inline-flex px-2.5 py-0.5 rounded-md text-xs font-semibold border ${
                           adm.isActive
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-red-50 text-red-800 border-red-200'
+                            ? 'bg-[#EAF2E9] text-[#174D3A] border-[#39745A]/30'
+                            : 'bg-[#FFF0E1] text-[#C95D20] border-[#E97828]/30'
                         }`}
                       >
                         {adm.isActive ? 'Active' : 'Inactive'}
@@ -719,7 +727,7 @@ export const AdminServiceManagementPage: React.FC = () => {
                               );
                             }
                           }}
-                          className="px-2.5 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold text-[#172C26] bg-white border border-[#E8E8DF] rounded-md hover:bg-[#F7F4ED] transition-colors cursor-pointer"
                         >
                           {adm.isActive ? 'Revoke' : 'Restore'}
                         </button>
