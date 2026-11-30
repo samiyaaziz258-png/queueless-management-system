@@ -100,7 +100,7 @@ export const JoinQueuePage: React.FC = () => {
         action={
           <Link
             to="/services"
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#0F223D] rounded-lg"
+            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#174D3A] rounded-lg"
           >
             Back to Services
           </Link>
@@ -117,20 +117,20 @@ export const JoinQueuePage: React.FC = () => {
     <div className="max-w-xl mx-auto">
       <Link
         to="/services"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F223D] mb-4"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B7771] hover:text-[#172C26] mb-4"
       >
         <ArrowLeft className="w-4 h-4" /> Back to Services
       </Link>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-6 md:p-7">
+      <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6 md:p-7">
         <div className="flex items-center justify-between gap-3 text-xs mb-2">
-          <span className="text-slate-500 font-medium">
+          <span className="text-[#6B7771] font-medium">
             {getOrgTypeLabel(service.organizationType)} · {service.organizationName}
           </span>
           <span
-            className={`px-2 py-0.5 rounded-md font-semibold border ${
+            className={`px-2.5 py-0.5 rounded-md font-semibold border ${
               service.isActive
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                ? 'bg-[#EAF2E9] text-[#174D3A] border-[#39745A]/25'
                 : 'bg-red-50 text-red-800 border-red-200'
             }`}
           >
@@ -138,36 +138,36 @@ export const JoinQueuePage: React.FC = () => {
           </span>
         </div>
 
-        <h1 className="text-2xl font-bold text-[#0F223D] mb-1">{service.name}</h1>
-        <p className="text-sm text-slate-600 mb-6">{service.description}</p>
+        <h1 className="text-2xl font-bold text-[#172C26] mb-1">{service.name}</h1>
+        <p className="text-sm text-[#6B7771] mb-6">{service.description}</p>
 
         {/* Live Counter Telemetry */}
-        <div className="grid grid-cols-3 gap-4 py-4 border-y border-slate-200 mb-6">
+        <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#E8E8DF] mb-6">
           <div>
-            <div className="text-xs text-slate-500">Now Serving</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-[#0F223D] mt-0.5">
+            <div className="text-xs text-[#6B7771]">Now Serving</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#174D3A] mt-0.5">
               {service.currentServingToken || 'Idle'}
             </div>
           </div>
           <div>
-            <div className="text-xs text-slate-500">Waiting</div>
-            <div className="text-lg font-bold tabular-nums text-[#0F223D] mt-0.5 inline-flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-[#14857C]" />
+            <div className="text-xs text-[#6B7771]">Waiting</div>
+            <div className="text-lg font-bold tabular-nums text-[#172C26] mt-0.5 inline-flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-[#E97828]" />
               {service.waitingCount || 0}
             </div>
           </div>
           <div>
-            <div className="text-xs text-slate-500">Est. Wait</div>
-            <div className="text-lg font-semibold tabular-nums text-slate-700 mt-0.5 inline-flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-slate-400" />
+            <div className="text-xs text-[#6B7771]">Est. Wait</div>
+            <div className="text-lg font-semibold tabular-nums text-[#172C26] mt-0.5 inline-flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-[#39745A]" />
               {estWait} min
             </div>
           </div>
         </div>
 
         {!service.isActive ? (
-          <div className="flex items-start gap-3 bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-sm">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 bg-[#FFF0E1] border border-[#E97828]/35 text-[#172C26] rounded-xl p-4 text-sm">
+            <AlertCircle className="w-5 h-5 text-[#C95D20] shrink-0 mt-0.5" />
             <div>
               <strong>Service Closed:</strong> This queue is currently paused by the administrator
               and cannot accept new customers.
@@ -178,14 +178,14 @@ export const JoinQueuePage: React.FC = () => {
             <div>
               <label
                 htmlFor="customerName"
-                className="block text-sm font-semibold text-[#0F223D] mb-1.5"
+                className="block text-sm font-semibold text-[#172C26] mb-1.5"
               >
-                Your Full Name <span className="text-red-600">*</span>
+                Your Full Name <span className="text-[#C95D20]">*</span>
               </label>
               <input
                 id="customerName"
                 type="text"
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C] focus:ring-2 focus:ring-[#14857C]/15"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A] focus:ring-2 focus:ring-[#174D3A]/15"
                 placeholder="e.g. Ayesha Khan"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
@@ -193,19 +193,19 @@ export const JoinQueuePage: React.FC = () => {
                 required
                 autoFocus
               />
-              <p className="text-xs text-slate-500 mt-1.5">
+              <p className="text-xs text-[#6B7771] mt-1.5">
                 Visible only to authorized staff managing this counter.
               </p>
             </div>
 
             <div>
-              <label htmlFor="notes" className="block text-sm font-semibold text-[#0F223D] mb-1.5">
+              <label htmlFor="notes" className="block text-sm font-semibold text-[#172C26] mb-1.5">
                 Purpose or Reference Note (Optional)
               </label>
               <input
                 id="notes"
                 type="text"
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C] focus:ring-2 focus:ring-[#14857C]/15"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A] focus:ring-2 focus:ring-[#174D3A]/15"
                 placeholder="e.g. Official transcript pickup"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -223,7 +223,7 @@ export const JoinQueuePage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F223D] rounded-lg hover:bg-[#173154] transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#E97828] rounded-lg hover:bg-[#C95D20] transition-colors cursor-pointer disabled:opacity-60"
             >
               <Ticket className="w-4 h-4" />
               {submitting ? 'Issuing Digital Token...' : 'Get Digital Token'}
