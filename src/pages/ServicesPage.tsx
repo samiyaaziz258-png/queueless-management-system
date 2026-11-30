@@ -79,28 +79,28 @@ export const ServicesPage: React.FC = () => {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0F223D]">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#172C26]">
             Available Services
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-[#6B7771] mt-1">
             Select an open service counter to join the queue and receive your digital token.
           </p>
         </div>
         <Link
           to="/track"
-          className="px-4 py-2 text-sm font-semibold text-[#0F223D] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+          className="px-4 py-2 text-sm font-semibold text-[#172C26] bg-white border border-[#E8E8DF] rounded-lg hover:bg-[#EAF2E9] transition-colors whitespace-nowrap shrink-0"
         >
           Track Existing Ticket
         </Link>
       </div>
 
       {/* Search and Sector Filters */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="relative flex-1 min-w-[240px] max-w-sm">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-[240px] sm:max-w-sm">
+          <Search className="w-4 h-4 text-[#6B7771] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C] focus:ring-2 focus:ring-[#14857C]/15"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#E8E8DF] rounded-lg focus:outline-none focus:border-[#174D3A] focus:ring-2 focus:ring-[#174D3A]/15"
             placeholder="Search service or organization..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -108,7 +108,7 @@ export const ServicesPage: React.FC = () => {
         </div>
 
         <div
-          className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg"
+          className="flex flex-wrap items-center gap-1 p-1 bg-[#F7F4ED] border border-[#E8E8DF] rounded-lg"
           role="tablist"
           aria-label="Filter by sector"
         >
@@ -119,8 +119,8 @@ export const ServicesPage: React.FC = () => {
               onClick={() => setTypeFilter(f.value)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 typeFilter === f.value
-                  ? 'bg-white text-[#0F223D] shadow-xs'
-                  : 'text-slate-600 hover:text-[#0F223D]'
+                  ? 'bg-[#174D3A] text-white shadow-xs'
+                  : 'text-[#6B7771] hover:text-[#172C26]'
               }`}
             >
               {f.label}
@@ -130,7 +130,7 @@ export const ServicesPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-800 rounded-xl p-4 text-sm mb-6">
+        <div className="bg-[#FFF0E1] border border-[#E97828]/35 text-[#172C26] rounded-xl p-4 text-sm mb-6">
           {error}
         </div>
       )}
@@ -150,7 +150,7 @@ export const ServicesPage: React.FC = () => {
             services.length > 0 ? (
               <button
                 type="button"
-                className="px-4 py-2 text-sm font-semibold text-[#0F223D] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 text-sm font-semibold text-[#172C26] bg-white border border-[#E8E8DF] rounded-lg hover:bg-[#F7F4ED] cursor-pointer"
                 onClick={() => {
                   setSearch('');
                   setTypeFilter('all');
@@ -163,7 +163,7 @@ export const ServicesPage: React.FC = () => {
                 type="button"
                 disabled={seeding}
                 onClick={handleAuthorizedSeed}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#14857C] rounded-lg hover:bg-[#0F6B64] cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#E97828] rounded-lg hover:bg-[#C95D20] cursor-pointer disabled:opacity-60"
               >
                 <Sparkles className="w-4 h-4" />
                 {seeding ? 'Initializing Sample Services...' : 'Initialize Sample Services'}
@@ -171,7 +171,7 @@ export const ServicesPage: React.FC = () => {
             ) : (
               <Link
                 to="/admin/login"
-                className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#0F223D] rounded-lg hover:bg-[#173154]"
+                className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#174D3A] rounded-lg hover:bg-[#123B2E]"
               >
                 Administrator Sign In
               </Link>
@@ -188,43 +188,43 @@ export const ServicesPage: React.FC = () => {
             return (
               <div
                 key={svc.id}
-                className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-5"
+                className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6 flex flex-col justify-between gap-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 text-xs mb-2">
-                    <span className="text-slate-500 font-medium truncate">
+                    <span className="text-[#6B7771] font-medium truncate">
                       {getOrgTypeLabel(svc.organizationType)} · {svc.organizationName}
                     </span>
-                    <span className="px-2 py-0.5 rounded-md font-semibold border whitespace-nowrap shrink-0 bg-emerald-50 text-emerald-800 border-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-md font-semibold border whitespace-nowrap shrink-0 bg-[#EAF2E9] text-[#174D3A] border-[#39745A]/25">
                       Open
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-[#0F223D] mb-1">{svc.name}</h2>
-                  <p className="text-sm text-slate-600">
+                  <h2 className="text-lg font-bold text-[#172C26] mb-1">{svc.name}</h2>
+                  <p className="text-sm text-[#6B7771]">
                     {svc.description || 'Standard service counter.'}
                   </p>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100">
+                  <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#E8E8DF]">
                     <div>
-                      <div className="text-xs text-slate-500">Now Serving</div>
-                      <div className="text-base font-bold font-mono tabular-nums text-[#0F223D] mt-0.5">
+                      <div className="text-xs text-[#6B7771]">Now Serving</div>
+                      <div className="text-base font-bold font-mono tabular-nums text-[#174D3A] mt-0.5">
                         {svc.currentServingToken || 'Idle'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500">Waiting</div>
-                      <div className="text-base font-bold tabular-nums text-[#0F223D] mt-0.5 inline-flex items-center gap-1.5">
-                        <Users className="w-4 h-4 text-[#14857C]" />
+                      <div className="text-xs text-[#6B7771]">Waiting</div>
+                      <div className="text-base font-bold tabular-nums text-[#172C26] mt-0.5 inline-flex items-center gap-1.5">
+                        <Users className="w-4 h-4 text-[#E97828]" />
                         {svc.waitingCount || 0}
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500">Est. Wait</div>
-                      <div className="text-base font-semibold tabular-nums text-slate-700 mt-0.5 inline-flex items-center gap-1.5">
-                        <Clock className="w-4 h-4 text-slate-400" />
+                      <div className="text-xs text-[#6B7771]">Est. Wait</div>
+                      <div className="text-base font-semibold tabular-nums text-[#172C26] mt-0.5 inline-flex items-center gap-1.5">
+                        <Clock className="w-4 h-4 text-[#39745A]" />
                         {estWait}m
                       </div>
                     </div>
@@ -232,7 +232,7 @@ export const ServicesPage: React.FC = () => {
 
                   <Link
                     to={`/join/${svc.id}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F223D] rounded-lg hover:bg-[#173154] transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#E97828] rounded-lg hover:bg-[#C95D20] transition-colors"
                   >
                     Join Queue <ArrowRight className="w-4 h-4" />
                   </Link>
