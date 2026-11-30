@@ -174,7 +174,7 @@ export const AdminQueueManagementPage: React.FC = () => {
         action={
           <Link
             to="/admin/services"
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#0F223D] rounded-lg"
+            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-[#E97828] hover:bg-[#C95D20] rounded-lg transition-colors"
           >
             Create Service
           </Link>
@@ -187,23 +187,23 @@ export const AdminQueueManagementPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0F223D]">Queue Management</h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-[#172C26]">Queue Management</h1>
+          <p className="text-sm text-[#6B7771] mt-1">
             Call waiting customers, complete active service, skip no-shows, or recall skipped
             tickets.
           </p>
         </div>
 
-        <div className="min-w-[280px]">
+        <div className="w-full sm:w-auto sm:min-w-[280px]">
           <label
             htmlFor="serviceSelect"
-            className="block text-xs font-semibold text-slate-600 mb-1"
+            className="block text-xs font-semibold text-[#172C26] mb-1"
           >
             Active Counter
           </label>
           <select
             id="serviceSelect"
-            className="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#14857C]"
+            className="w-full px-3.5 py-2 text-sm text-[#172C26] bg-white border border-[#E8E8DF] rounded-lg shadow-xs focus:outline-none focus:border-[#174D3A]"
             value={selectedServiceId}
             onChange={(e) => {
               setSelectedServiceId(e.target.value);
@@ -223,15 +223,17 @@ export const AdminQueueManagementPage: React.FC = () => {
         <>
           {/* Counter Control Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {/* Currently Serving Card */}
-            <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+            {/* Currently Serving Banner Card — Deep Forest Green */}
+            <div className="bg-[#174D3A] text-white rounded-xl shadow-xs p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="text-xs font-semibold text-slate-500">Currently Serving</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                  Currently Serving
+                </span>
                 <span
-                  className={`px-2 py-0.5 rounded-md text-xs font-semibold border ${
+                  className={`px-2.5 py-0.5 rounded-md text-xs font-semibold ${
                     selectedService.isActive
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                      : 'bg-red-50 text-red-800 border-red-200'
+                      ? 'bg-[#39745A] text-white'
+                      : 'bg-[#FFF0E1] text-[#C95D20]'
                   }`}
                 >
                   {selectedService.isActive ? 'Counter Open' : 'Counter Closed'}
@@ -240,22 +242,22 @@ export const AdminQueueManagementPage: React.FC = () => {
 
               {currentServing ? (
                 <div>
-                  <div className="flex items-baseline gap-3 mb-1">
-                    <span className="text-3xl font-bold font-mono tabular-nums text-[#0F223D]">
+                  <div className="flex items-baseline gap-3 mb-1.5">
+                    <span className="text-4xl font-bold font-mono tabular-nums text-white">
                       {currentServing.tokenNumber}
                     </span>
-                    <span className="text-lg font-semibold text-slate-900">
+                    <span className="text-lg font-semibold text-[#EAF2E9]">
                       {currentServing.customerName}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 mb-5">
+                  <div className="text-xs text-white/75 mb-5">
                     Called at {formatTimestamp(currentServing.calledAt)}
                     {currentServing.notes ? ` · Note: ${currentServing.notes}` : ''}
                   </div>
                   <div className="flex flex-wrap gap-2.5">
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#14857C] rounded-lg hover:bg-[#0F6B64] transition-colors cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-[#174D3A] bg-white rounded-lg hover:bg-[#EAF2E9] transition-colors cursor-pointer disabled:opacity-50"
                       onClick={handleComplete}
                       disabled={busyAction !== null}
                     >
@@ -264,7 +266,7 @@ export const AdminQueueManagementPage: React.FC = () => {
                     </button>
                     <button
                       type="button"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-[#0F223D] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-[#123B2E] border border-white/20 rounded-lg hover:bg-[#0E2E24] transition-colors cursor-pointer disabled:opacity-50"
                       onClick={() => handleSkip(currentServing)}
                       disabled={busyAction !== null}
                     >
@@ -275,38 +277,40 @@ export const AdminQueueManagementPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="py-2">
-                  <div className="text-base font-semibold text-slate-700 mb-1">
+                  <div className="text-lg font-semibold text-white mb-1">
                     No customer currently at counter
                   </div>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-white/80">
                     {waitingEntries.length > 0
-                      ? 'Click Call Next to serve the earliest waiting customer.'
+                      ? 'Use Call Next Customer to advance the earliest waiting ticket.'
                       : 'The waiting queue for this service is empty.'}
                   </p>
                 </div>
               )}
             </div>
 
-            {/* Call Next & Counter Stats Card */}
-            <div className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-5">
+            {/* Call Next Customer & Counter Stats Card */}
+            <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs p-6 flex flex-col justify-between gap-5">
               <div>
-                <div className="text-xs font-semibold text-slate-500 mb-4">Counter Summary</div>
-                <div className="grid grid-cols-3 gap-4 pt-1">
-                  <div>
-                    <div className="text-xs text-slate-500">Waiting</div>
-                    <div className="text-2xl font-bold font-mono tabular-nums text-[#0F223D] mt-0.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#6B7771] mb-4">
+                  Counter Summary
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-[#FFF0E1] rounded-lg p-3">
+                    <div className="text-xs font-medium text-[#C95D20]">Waiting</div>
+                    <div className="text-2xl font-bold font-mono tabular-nums text-[#172C26] mt-0.5">
                       {waitingEntries.length}
                     </div>
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-500">Skipped</div>
-                    <div className="text-2xl font-bold font-mono tabular-nums text-[#0F223D] mt-0.5">
+                  <div className="bg-[#F7F4ED] rounded-lg p-3">
+                    <div className="text-xs font-medium text-[#6B7771]">Skipped</div>
+                    <div className="text-2xl font-bold font-mono tabular-nums text-[#172C26] mt-0.5">
                       {skippedEntries.length}
                     </div>
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-500">Completed</div>
-                    <div className="text-2xl font-bold font-mono tabular-nums text-[#0F223D] mt-0.5">
+                  <div className="bg-[#EAF2E9] rounded-lg p-3">
+                    <div className="text-xs font-medium text-[#174D3A]">Completed</div>
+                    <div className="text-2xl font-bold font-mono tabular-nums text-[#172C26] mt-0.5">
                       {selectedService.completedTodayCount || 0}
                     </div>
                   </div>
@@ -315,7 +319,7 @@ export const AdminQueueManagementPage: React.FC = () => {
 
               <button
                 type="button"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F223D] rounded-lg hover:bg-[#173154] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-[#E97828] rounded-xl hover:bg-[#C95D20] active:bg-[#B24F18] transition-colors shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={
                   busyAction !== null ||
                   Boolean(currentServing) ||
@@ -323,28 +327,28 @@ export const AdminQueueManagementPage: React.FC = () => {
                 }
                 onClick={handleCallNext}
               >
-                <Play className="w-4 h-4" />
+                <Play className="w-4 h-4 fill-current" />
                 {busyAction === 'call-next'
-                  ? 'Calling Next...'
+                  ? 'Calling Next Customer...'
                   : currentServing
                     ? 'Complete or Skip Current Customer First'
                     : waitingEntries.length === 0
                       ? 'No Waiting Customers'
-                      : `Call Next (${waitingEntries[0].tokenNumber})`}
+                      : `Call Next Customer (${waitingEntries[0].tokenNumber})`}
               </button>
             </div>
           </div>
 
           {/* Queue Tabs */}
           <div>
-            <div className="inline-flex flex-wrap gap-1 p-1 bg-slate-200/70 rounded-lg mb-4">
+            <div className="inline-flex flex-wrap gap-1 p-1 bg-[#E8E8DF]/70 rounded-lg mb-4">
               <button
                 type="button"
                 onClick={() => setActiveTab('waiting')}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   activeTab === 'waiting'
-                    ? 'bg-white text-[#0F223D] shadow-xs'
-                    : 'text-slate-600 hover:text-[#0F223D]'
+                    ? 'bg-[#174D3A] text-white shadow-xs'
+                    : 'text-[#6B7771] hover:text-[#172C26]'
                 }`}
               >
                 Waiting ({waitingEntries.length})
@@ -354,8 +358,8 @@ export const AdminQueueManagementPage: React.FC = () => {
                 onClick={() => setActiveTab('skipped')}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   activeTab === 'skipped'
-                    ? 'bg-white text-[#0F223D] shadow-xs'
-                    : 'text-slate-600 hover:text-[#0F223D]'
+                    ? 'bg-[#174D3A] text-white shadow-xs'
+                    : 'text-[#6B7771] hover:text-[#172C26]'
                 }`}
               >
                 Skipped ({skippedEntries.length})
@@ -365,8 +369,8 @@ export const AdminQueueManagementPage: React.FC = () => {
                 onClick={() => setActiveTab('history')}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                   activeTab === 'history'
-                    ? 'bg-white text-[#0F223D] shadow-xs'
-                    : 'text-slate-600 hover:text-[#0F223D]'
+                    ? 'bg-[#174D3A] text-white shadow-xs'
+                    : 'text-[#6B7771] hover:text-[#172C26]'
                 }`}
               >
                 Completed &amp; Cancelled ({historyEntries.length})
@@ -376,18 +380,18 @@ export const AdminQueueManagementPage: React.FC = () => {
             {loadingEntries ? (
               <LoadingSpinner label="Syncing live queue..." />
             ) : (
-              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+              <div className="bg-white border border-[#E8E8DF] rounded-xl shadow-xs overflow-hidden">
                 {activeTab === 'waiting' &&
                   (waitingEntries.length === 0 ? (
-                    <div className="py-10 px-6 text-center text-sm text-slate-500">
-                      <Users className="w-6 h-6 mx-auto mb-2 text-slate-400" />
+                    <div className="py-10 px-6 text-center text-sm text-[#6B7771]">
+                      <Users className="w-6 h-6 mx-auto mb-2 text-[#6B7771]" />
                       No customers are currently waiting in this queue.
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm text-left border-collapse">
                         <thead>
-                          <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                          <tr className="bg-[#F7F4ED] border-b border-[#E8E8DF] text-xs font-semibold text-[#6B7771]">
                             <th className="py-3 px-4">Token</th>
                             <th className="py-3 px-4">Customer Name</th>
                             <th className="py-3 px-4">Note</th>
@@ -396,31 +400,31 @@ export const AdminQueueManagementPage: React.FC = () => {
                             <th className="py-3 px-4 text-right">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200">
+                        <tbody className="divide-y divide-[#E8E8DF]">
                           {waitingEntries.map((entry, idx) => (
-                            <tr key={entry.id} className="hover:bg-slate-50/70">
-                              <td className="py-3 px-4 font-mono font-bold tabular-nums text-[#0F223D]">
+                            <tr key={entry.id} className="hover:bg-[#F7F4ED]/60 transition-colors">
+                              <td className="py-3.5 px-4 font-mono font-bold tabular-nums text-[#172C26]">
                                 {entry.tokenNumber}
                                 {idx === 0 && (
-                                  <span className="ml-2 text-xs font-sans font-semibold text-[#0F6B64]">
+                                  <span className="ml-2 text-xs font-sans font-semibold text-[#E97828]">
                                     · Next
                                   </span>
                                 )}
                               </td>
-                              <td className="py-3 px-4 font-medium text-slate-900">
+                              <td className="py-3.5 px-4 font-medium text-[#172C26]">
                                 {entry.customerName}
                               </td>
-                              <td className="py-3 px-4 text-slate-500">{entry.notes || '—'}</td>
-                              <td className="py-3 px-4 tabular-nums text-slate-600">
+                              <td className="py-3.5 px-4 text-[#6B7771]">{entry.notes || '—'}</td>
+                              <td className="py-3.5 px-4 tabular-nums text-[#6B7771]">
                                 {formatTimestamp(entry.joinedAt)}
                               </td>
-                              <td className="py-3 px-4">
+                              <td className="py-3.5 px-4">
                                 <StatusBadge status={entry.status} />
                               </td>
-                              <td className="py-3 px-4 text-right">
+                              <td className="py-3.5 px-4 text-right">
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 cursor-pointer disabled:opacity-50"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#172C26] bg-white border border-[#E8E8DF] rounded-md hover:bg-[#FFF0E1] hover:text-[#C95D20] hover:border-[#E97828]/40 transition-colors cursor-pointer disabled:opacity-50"
                                   onClick={() => handleSkip(entry)}
                                   disabled={busyAction !== null}
                                 >
@@ -436,14 +440,14 @@ export const AdminQueueManagementPage: React.FC = () => {
 
                 {activeTab === 'skipped' &&
                   (skippedEntries.length === 0 ? (
-                    <div className="py-10 px-6 text-center text-sm text-slate-500">
+                    <div className="py-10 px-6 text-center text-sm text-[#6B7771]">
                       No skipped tickets for this counter.
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm text-left border-collapse">
                         <thead>
-                          <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                          <tr className="bg-[#F7F4ED] border-b border-[#E8E8DF] text-xs font-semibold text-[#6B7771]">
                             <th className="py-3 px-4">Token</th>
                             <th className="py-3 px-4">Customer Name</th>
                             <th className="py-3 px-4">Skipped At</th>
@@ -451,25 +455,25 @@ export const AdminQueueManagementPage: React.FC = () => {
                             <th className="py-3 px-4 text-right">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200">
+                        <tbody className="divide-y divide-[#E8E8DF]">
                           {skippedEntries.map((entry) => (
-                            <tr key={entry.id} className="hover:bg-slate-50/70">
-                              <td className="py-3 px-4 font-mono font-bold tabular-nums text-[#0F223D]">
+                            <tr key={entry.id} className="hover:bg-[#F7F4ED]/60 transition-colors">
+                              <td className="py-3.5 px-4 font-mono font-bold tabular-nums text-[#172C26]">
                                 {entry.tokenNumber}
                               </td>
-                              <td className="py-3 px-4 font-medium text-slate-900">
+                              <td className="py-3.5 px-4 font-medium text-[#172C26]">
                                 {entry.customerName}
                               </td>
-                              <td className="py-3 px-4 tabular-nums text-slate-600">
+                              <td className="py-3.5 px-4 tabular-nums text-[#6B7771]">
                                 {formatTimestamp(entry.skippedAt)}
                               </td>
-                              <td className="py-3 px-4">
+                              <td className="py-3.5 px-4">
                                 <StatusBadge status={entry.status} />
                               </td>
-                              <td className="py-3 px-4 text-right">
+                              <td className="py-3.5 px-4 text-right">
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-white bg-[#14857C] rounded-md hover:bg-[#0F6B64] cursor-pointer disabled:opacity-50"
+                                  className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-white bg-[#174D3A] rounded-md hover:bg-[#123B2E] transition-colors cursor-pointer disabled:opacity-50"
                                   onClick={() => handleRecall(entry)}
                                   disabled={busyAction !== null}
                                 >
@@ -485,14 +489,14 @@ export const AdminQueueManagementPage: React.FC = () => {
 
                 {activeTab === 'history' &&
                   (historyEntries.length === 0 ? (
-                    <div className="py-10 px-6 text-center text-sm text-slate-500">
+                    <div className="py-10 px-6 text-center text-sm text-[#6B7771]">
                       No completed or cancelled tickets yet.
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm text-left border-collapse">
                         <thead>
-                          <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                          <tr className="bg-[#F7F4ED] border-b border-[#E8E8DF] text-xs font-semibold text-[#6B7771]">
                             <th className="py-3 px-4">Token</th>
                             <th className="py-3 px-4">Customer Name</th>
                             <th className="py-3 px-4">Joined</th>
@@ -500,22 +504,22 @@ export const AdminQueueManagementPage: React.FC = () => {
                             <th className="py-3 px-4">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-200">
+                        <tbody className="divide-y divide-[#E8E8DF]">
                           {historyEntries.map((entry) => (
-                            <tr key={entry.id} className="hover:bg-slate-50/70">
-                              <td className="py-3 px-4 font-mono font-bold tabular-nums text-[#0F223D]">
+                            <tr key={entry.id} className="hover:bg-[#F7F4ED]/60 transition-colors">
+                              <td className="py-3.5 px-4 font-mono font-bold tabular-nums text-[#172C26]">
                                 {entry.tokenNumber}
                               </td>
-                              <td className="py-3 px-4 font-medium text-slate-900">
+                              <td className="py-3.5 px-4 font-medium text-[#172C26]">
                                 {entry.customerName}
                               </td>
-                              <td className="py-3 px-4 tabular-nums text-slate-600">
+                              <td className="py-3.5 px-4 tabular-nums text-[#6B7771]">
                                 {formatTimestamp(entry.joinedAt)}
                               </td>
-                              <td className="py-3 px-4 tabular-nums text-slate-600">
+                              <td className="py-3.5 px-4 tabular-nums text-[#6B7771]">
                                 {formatTimestamp(entry.completedAt || entry.cancelledAt || entry.updatedAt)}
                               </td>
-                              <td className="py-3 px-4">
+                              <td className="py-3.5 px-4">
                                 <StatusBadge status={entry.status} />
                               </td>
                             </tr>
