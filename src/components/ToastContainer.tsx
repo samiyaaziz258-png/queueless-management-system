@@ -15,18 +15,18 @@ export const ToastContainer: React.FC = () => {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className="flex items-start gap-3 px-4 py-3 rounded-xl bg-[#0F223D] text-white border border-[#173154] shadow-lg text-sm"
+          className="flex items-start gap-3 px-4 py-3 rounded-xl bg-[#174D3A] text-white border border-[#123B2E] shadow-lg text-sm"
         >
           <span className="mt-0.5 shrink-0">
-            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-teal-300" />}
-            {toast.type === 'error' && <AlertCircle className="w-4 h-4 text-red-300" />}
-            {toast.type === 'info' && <Info className="w-4 h-4 text-sky-300" />}
+            {toast.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#EAF2E9]" />}
+            {toast.type === 'error' && <AlertCircle className="w-4 h-4 text-[#FFF0E1]" />}
+            {toast.type === 'info' && <Info className="w-4 h-4 text-[#FFF0E1]" />}
           </span>
           <span className="flex-1 leading-snug">{toast.message}</span>
           <button
             type="button"
             onClick={() => dismissToast(toast.id)}
-            className="text-slate-400 hover:text-white cursor-pointer"
+            className="text-white/70 hover:text-white cursor-pointer"
             aria-label="Dismiss notification"
           >
             <X className="w-4 h-4" />
