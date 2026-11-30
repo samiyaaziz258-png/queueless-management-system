@@ -14,22 +14,22 @@ const STATUS_MAP: Record<
 > = {
   waiting: {
     label: 'Waiting',
-    classes: 'bg-sky-50 text-sky-800 border-sky-200',
+    classes: 'bg-[#FFF0E1] text-[#C95D20] border-[#E97828]/30',
     icon: <Clock className="w-3.5 h-3.5 shrink-0" />,
   },
   serving: {
     label: 'Now Serving',
-    classes: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    classes: 'bg-[#EAF2E9] text-[#174D3A] border-[#39745A]/30',
     icon: <PlayCircle className="w-3.5 h-3.5 shrink-0" />,
   },
   completed: {
     label: 'Completed',
-    classes: 'bg-teal-50 text-teal-800 border-teal-200',
+    classes: 'bg-[#174D3A] text-white border-[#174D3A]',
     icon: <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />,
   },
   skipped: {
     label: 'Skipped',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: 'bg-[#FFF0E1] text-[#172C26] border-[#E97828]/40',
     icon: <PauseCircle className="w-3.5 h-3.5 shrink-0" />,
   },
   cancelled: {
@@ -42,7 +42,7 @@ const STATUS_MAP: Record<
 export const StatusBadge: React.FC<{ status: QueueEntryStatus }> = ({ status }) => {
   const cfg = STATUS_MAP[status] ?? {
     label: status,
-    classes: 'bg-slate-100 text-slate-800 border-slate-200',
+    classes: 'bg-[#F7F4ED] text-[#172C26] border-[#E8E8DF]',
     icon: null,
   };
 
